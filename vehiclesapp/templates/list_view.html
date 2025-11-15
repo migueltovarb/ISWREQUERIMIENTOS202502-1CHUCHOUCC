@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Lista de Vehículos</h1>
+
+<a href="{% url 'create_view' %}" class="btn btn-primary mb-3">
+    <i class="bi bi-plus-circle"></i> Agregar Vehículo
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Placa</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Color</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for data in dataset %}
+        <tr>
+            <td>{{ data.placa }}</td>
+            <td>{{ data.marca }}</td>
+            <td>{{ data.modelo }}</td>
+            <td>{{ data.get_color_vehiculo_display }}</td>
+            <td>
+                <a href="{% url 'update_view' data.id %}" class="btn btn-sm btn-warning">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <!-- FORMULARIO PARA ELIMINAR -->
+                <form method="post" action="{% url 'delete_view' data.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-danger" 
+                            onclick="return confirm('¿Estás seguro de que quieres eliminar este vehículo?')">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No hay vehículos registrados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

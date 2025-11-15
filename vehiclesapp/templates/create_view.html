@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2><i class="bi bi-car-front"></i> Crear Nuevo Vehículo</h2>
+        
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">{{ form.placa.label }}</label>
+                {{ form.placa }}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">{{ form.marca.label }}</label>
+                {{ form.marca }}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">{{ form.modelo.label }}</label>
+                {{ form.modelo }}
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">{{ form.color_vehiculo.label }}</label>
+                {{ form.color_vehiculo }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Guardar
+            </button>
+            <a href="{% url 'list_view' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
