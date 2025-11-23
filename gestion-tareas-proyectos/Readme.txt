@@ -1,6 +1,6 @@
 # Sistema de Gestión de Tareas y Proyectos
 
-Proyecto desarrollado por: **Tu Nombre**
+Proyecto desarrollado por: Jesús david Pantoja gonzález
 
 Sistema web desarrollado con Django para la gestión de tareas, proyectos y equipos de trabajo.
 
@@ -65,10 +65,7 @@ python manage.py runserver
 - **Usuarios**: Gestión de empleados y perfiles
 - **Reportes**: Estadísticas y descargas
 
-## Credenciales de Prueba
-
-(Si creaste usuarios de prueba, listarlos aquí)
 
 ## Autor
 
-Tu Nombre - Ingeniería de Software - Universidad XYZ
+Jesús David Pantoja González - Ingeniería de Software - Universidad Cooperativa de colombia
