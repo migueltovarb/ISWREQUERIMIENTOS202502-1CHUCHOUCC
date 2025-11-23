@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #022859;
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            background-color: #3C75D7;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #3C75D7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        h1 {
+            font-family: Helvetica, sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Filters */
+        .filters-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .search-input,
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #879499;
+            color: white;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .filter-select {
+            min-width: 150px;
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-search,
+        .btn-add {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: auto;
+        }
+
+        .btn-search {
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-search:hover {
+            background-color: #2d5ab7;
+        }
+
+        .btn-add {
+            background-color: #82C0B2;
+            color: white;
+            margin-left: auto;
+        }
+
+        .btn-add:hover {
+            background-color: #6fa99c;
+        }
+
+        /* Table */
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #022859;
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .badge-pendiente { background-color: #FF5241; }
+        .badge-proceso { background-color: #FFB845; }
+        .badge-completada { background-color: #82C0B2; }
+
+        .badge-baja { background-color: #879499; }
+        .badge-media { background-color: #FFB845; }
+        .badge-alta { background-color: #FF5241; }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-edit {
+            background-color: #FFB845;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #e6a53d;
+        }
+
+        .btn-delete {
+            background-color: #FF5241;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #e04030;
+        }
+
+        .btn-view {
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background-color: #2d5ab7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            color: #2e7d32;
+        }
+ 
+        .btn-complete-quick {
+            background-color: #82C0B2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .btn-complete-quick:hover {
+            background-color: #6fa99c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+        <nav class="nav-menu">
+            <a href="{% url 'dashboard' %}" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+            <a href="{% url 'proyectos_list' %}" class="nav-item">
+                <span class="nav-icon">📁</span>
+                <span>Proyectos</span>
+            </a>
+            <a href="{% url 'grupos_list' %}" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span>Grupos</span>
+            </a>
+            <a href="{% url 'tareas_list' %}" class="nav-item active">
+                <span class="nav-icon">✓</span>
+                <span>Tareas</span>
+            </a>
+            <a href="{% url 'reportes' %}" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Reportes</span>
+            </a>
+            <a href="{% url 'usuarios_list' %}" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>Usuario</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>Lista de Tareas</h1>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Filters -->
+        <form method="GET" class="filters-container">
+            <div class="filter-group">
+                <label>Buscar</label>
+                <input 
+                    type="text" 
+                    name="q" 
+                    class="search-input" 
+                    placeholder="Search"
+                    value="{{ query }}"
+                >
+            </div>
+
+            <div class="filter-group">
+                <label>Cualquier Estado</label>
+                <select name="estado" class="filter-select">
+                    <option value="">Cualquier Estado</option>
+                    <option value="pendiente" {% if estado_filter == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                    <option value="proceso" {% if estado_filter == 'proceso' %}selected{% endif %}>En progreso</option>
+                    <option value="completada" {% if estado_filter == 'completada' %}selected{% endif %}>Completada</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Cualquier Prioridad</label>
+                <select name="prioridad" class="filter-select">
+                    <option value="">Cualquier prioridad</option>
+                    <option value="baja" {% if prioridad_filter == 'baja' %}selected{% endif %}>Baja</option>
+                    <option value="media" {% if prioridad_filter == 'media' %}selected{% endif %}>Media</option>
+                    <option value="alta" {% if prioridad_filter == 'alta' %}selected{% endif %}>Alta</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Cualquier fecha</label>
+                <select name="fecha" class="filter-select">
+                    <option value="">Cualquier fecha</option>
+                    <option value="hoy">Hoy</option>
+                    <option value="semana">Esta semana</option>
+                    <option value="mes">Este mes</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-search">Buscar</button>
+            <a href="{% url 'tarea_create' %}" class="btn-add">+ Nueva Tarea</a>
+        </form>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Proyecto</th>
+                        <th>Responsable</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Fecha límite</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tarea in tareas %}
+                    <tr>
+                        <td>{{ tarea.titulo }}</td>
+                        <td>{{ tarea.proyecto.titulo }}</td>
+                        <td>{{ tarea.responsable.username|default:"Sin asignar" }}</td>
+                        <td>
+                            <span class="badge badge-{{ tarea.prioridad }}">
+                                {{ tarea.get_prioridad_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-{{ tarea.estado }}">
+                                {{ tarea.get_estado_display }}
+                            </span>
+                        </td>
+                        <td>{{ tarea.fecha_vencimiento|date:"d/m/Y" }}</td>
+                        <td>
+                            <div class="actions">
+                                <a href="{% url 'tarea_detail' tarea.id %}" class="btn-action btn-view">Ver</a>
+                                <a href="{% url 'tarea_update' tarea.id %}" class="btn-action btn-edit">Editar</a>
+                                
+                                {% if tarea.estado != 'completada' %}
+                                <form method="POST" action="{% url 'tarea_completar' tarea.id %}" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-action btn-complete-quick" title="Completar">✓</button>
+                                </form>
+                                {% endif %}
+                                
+                                <a href="{% url 'tarea_delete' tarea.id %}" class="btn-action btn-delete">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            No hay tareas registradas. <a href="{% url 'tarea_create' %}">Crear una tarea</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

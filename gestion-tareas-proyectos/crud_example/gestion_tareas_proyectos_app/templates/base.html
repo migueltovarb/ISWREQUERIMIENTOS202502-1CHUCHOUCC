@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestor de Proyectos{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --color-primary: #022859;
+            --color-secondary: #3C75D7;
+            --color-gray: #879499;
+            --color-warning: #FFB845;
+            --color-danger: #FF5241;
+            --color-success: #82C0B2;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: Helvetica, sans-serif;
+        }
+
+        h1 { font-size: 36px; }
+        h2 { font-size: 25px; }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--color-primary);
+            min-height: 100vh;
+            width: 200px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px 0;
+        }
+
+        .logo {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .nav-link {
+            color: white !important;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: var(--color-secondary);
+        }
+
+        .nav-link i {
+            font-size: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        /* Dashboard cards */
+        .dashboard-card {
+            border-radius: 8px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card-green { background-color: var(--color-success); }
+        .card-orange { background-color: var(--color-warning); }
+        .card-blue { background-color: var(--color-secondary); }
+        .card-red { background-color: var(--color-danger); }
+
+        .dashboard-card h3 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Search bar */
+        .search-bar {
+            background-color: var(--color-gray);
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        /* Table */
+        .custom-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .custom-table thead {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .custom-table th {
+            padding: 15px;
+            font-weight: normal;
+        }
+
+        .custom-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background-color: var(--color-secondary);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #2d5ab7;
+        }
+
+        /* Status badges */
+        .badge-pendiente { background-color: var(--color-danger); }
+        .badge-proceso { background-color: var(--color-warning); }
+        .badge-completada { background-color: var(--color-success); }
+
+        /* Priority badges */
+        .badge-baja { background-color: var(--color-gray); }
+        .badge-media { background-color: var(--color-warning); }
+        .badge-alta { background-color: var(--color-danger); }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+<nav class="nav-menu">
+    <a href="{% url 'dashboard' %}" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+    </a>
+    <a href="{% url 'proyectos_list' %}" class="nav-item">
+        <span class="nav-icon">📁</span>
+        <span>Proyectos</span>
+    </a>
+    <a href="{% url 'grupos_list' %}" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span>Grupos</span>
+    </a>
+    <a href="{% url 'tareas_list' %}" class="nav-item">
+        <span class="nav-icon">✓</span>
+        <span>Tareas</span>
+    </a>
+    <a href="{% url 'reportes' %}" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Reportes</span>
+    </a>
+    <a href="{% url 'usuarios_list' %}" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Usuario</span>
+    </a>
+</nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Grupos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #022859;
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            background-color: #3C75D7;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #3C75D7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        h1 {
+            font-family: Helvetica, sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            background-color: #82C0B2;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-add:hover {
+            background-color: #6fa99c;
+        }
+
+        /* Groups Grid */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .group-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .group-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .group-members {
+            margin-bottom: 15px;
+        }
+
+        .members-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .member-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .member-badge {
+            background-color: #3C75D7;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .group-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-edit {
+            background-color: #FFB845;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #e6a53d;
+        }
+
+        .btn-delete {
+            background-color: #FF5241;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #e04030;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+ <nav class="nav-menu">
+    <a href="{% url 'dashboard' %}" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+    </a>
+    <a href="{% url 'proyectos_list' %}" class="nav-item">
+        <span class="nav-icon">📁</span>
+        <span>Proyectos</span>
+    </a>
+    <a href="{% url 'grupos_list' %}" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span>Grupos</span>
+    </a>
+    <a href="{% url 'tareas_list' %}" class="nav-item">
+        <span class="nav-icon">✓</span>
+        <span>Tareas</span>
+    </a>
+    <a href="{% url 'reportes' %}" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Reportes</span>
+    </a>
+    <a href="{% url 'usuarios_list' %}" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Usuario</span>
+    </a>
+</nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>Grupos de Trabajo</h1>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="header-actions">
+            <a href="{% url 'grupo_create' %}" class="btn-add">+ Nuevo Grupo</a>
+        </div>
+
+        {% if grupos %}
+            <div class="groups-grid">
+                {% for grupo in grupos %}
+                <div class="group-card">
+                    <div class="group-title">{{ grupo.nombre_grupo }}</div>
+                    
+                    <div class="group-members">
+                        <span class="members-label">Miembros ({{ grupo.miembros.count }})</span>
+                        <div class="member-list">
+                            {% for miembro in grupo.miembros.all|slice:":5" %}
+                                <span class="member-badge">{{ miembro.username }}</span>
+                            {% endfor %}
+                            {% if grupo.miembros.count > 5 %}
+                                <span class="member-badge">+{{ grupo.miembros.count|add:"-5" }} más</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="group-actions">
+                        <a href="{% url 'grupo_update' grupo.id %}" class="btn-action btn-edit">Editar</a>
+                        <a href="{% url 'grupo_delete' grupo.id %}" class="btn-action btn-delete">Eliminar</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">👥</div>
+                <h2>No hay grupos</h2>
+                <p>Comienza creando tu primer grupo de trabajo</p>
+                <a href="{% url 'grupo_create' %}" class="btn-add" style="margin-top: 20px; display: inline-block;">+ Crear Grupo</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

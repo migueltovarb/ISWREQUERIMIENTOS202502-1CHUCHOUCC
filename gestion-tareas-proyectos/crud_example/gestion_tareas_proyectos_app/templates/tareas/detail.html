@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Tarea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #022859;
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            background-color: #3C75D7;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #3C75D7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        .back-link {
+            color: #3C75D7;
+            text-decoration: none;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-family: Helvetica, sans-serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        h2 {
+            font-family: Helvetica, sans-serif;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .task-header {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .task-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .badge-pendiente { background-color: #FF5241; }
+        .badge-proceso { background-color: #FFB845; }
+        .badge-completada { background-color: #82C0B2; }
+
+        .badge-baja { background-color: #879499; }
+        .badge-media { background-color: #FFB845; }
+        .badge-alta { background-color: #FF5241; }
+
+        .task-description {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .description-text {
+            color: #666;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* Files Section */
+        .files-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #3C75D7;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn-upload {
+            background-color: #3C75D7;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-upload:hover {
+            background-color: #2d5ab7;
+        }
+
+        .files-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: white;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            font-size: 24px;
+        }
+
+        .file-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .file-meta {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-download,
+        .btn-delete-file {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-download {
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background-color: #2d5ab7;
+        }
+
+        .btn-delete-file {
+            background-color: #FF5241;
+            color: white;
+        }
+
+        .btn-delete-file:hover {
+            background-color: #e04030;
+        }
+
+        /* Comments section */
+        .comments-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .comment-form {
+            margin-bottom: 30px;
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: #3C75D7;
+        }
+
+        .format-controls {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            align-items: center;
+        }
+
+        .format-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .format-select {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2d5ab7;
+        }
+
+        .btn-secondary {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ccc;
+        }
+
+        .comments-list {
+            margin-top: 30px;
+        }
+
+        .comment-item {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 0;
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .comment-text {
+            color: #666;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .comment-text.negrita {
+            font-weight: bold;
+        }
+
+        .comment-text.cursiva {
+            font-style: italic;
+        }
+
+        .comment-text.encabezado {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .no-comments,
+        .no-files {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+
+        .actions-bar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-edit {
+            background-color: #FFB845;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #e6a53d;
+        }
+
+        .btn-delete {
+            background-color: #FF5241;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #e04030;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .alert-error {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            color: #c62828;
+        }
+        .btn-complete {
+    background-color: #82C0B2;
+    color: white;
+}
+
+.btn-complete:hover {
+    background-color: #6fa99c;
+}
+
+.btn-progress {
+    background-color: #FFB845;
+    color: white;
+}
+
+.btn-progress:hover {
+    background-color: #e6a53d;
+}
+
+.btn-pending {
+    background-color: #879499;
+    color: white;
+}
+
+.btn-pending:hover {
+    background-color: #6c7a7e;
+}
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+        <nav class="nav-menu">
+            <a href="{% url 'dashboard' %}" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+            <a href="{% url 'proyectos_list' %}" class="nav-item">
+                <span class="nav-icon">📁</span>
+                <span>Proyectos</span>
+            </a>
+            <a href="{% url 'grupos_list' %}" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span>Grupos</span>
+            </a>
+            <a href="{% url 'tareas_list' %}" class="nav-item active">
+                <span class="nav-icon">✓</span>
+                <span>Tareas</span>
+            </a>
+            <a href="{% url 'reportes' %}" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Reportes</span>
+            </a>
+            <a href="{% url 'usuarios_list' %}" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>Usuario</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <a href="{% url 'tareas_list' %}" class="back-link">← Volver a tareas</a>
+        
+        <h1>{{ tarea.titulo }}</h1>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Actions -->
+<div class="actions-bar">
+    <a href="{% url 'tarea_update' tarea.id %}" class="btn btn-edit">Editar tarea</a>
+    <a href="{% url 'tarea_delete' tarea.id %}" class="btn btn-delete">Eliminar tarea</a>
+    
+    <!-- Botones de cambio de estado -->
+    {% if tarea.estado != 'completada' %}
+        <form method="POST" action="{% url 'tarea_completar' tarea.id %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-complete">✓ Marcar como completada</button>
+        </form>
+    {% endif %}
+    
+    {% if tarea.estado != 'proceso' %}
+        <a href="{% url 'tarea_cambiar_estado' tarea.id 'proceso' %}" class="btn btn-progress">En progreso</a>
+    {% endif %}
+    
+    {% if tarea.estado != 'pendiente' %}
+        <a href="{% url 'tarea_cambiar_estado' tarea.id 'pendiente' %}" class="btn btn-pending">Marcar como pendiente</a>
+    {% endif %}
+</div>
+        <!-- Task Header -->
+        <div class="task-header">
+            <div class="task-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Estado</span>
+                    <span class="badge badge-{{ tarea.estado }}">
+                        {{ tarea.get_estado_display }}
+                    </span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Prioridad</span>
+                    <span class="badge badge-{{ tarea.prioridad }}">
+                        {{ tarea.get_prioridad_display }}
+                    </span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Responsable</span>
+                    <span class="meta-value">{{ tarea.responsable.username|default:"Sin asignar" }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Proyecto</span>
+                    <span class="meta-value">{{ tarea.proyecto.titulo }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Fecha de vencimiento</span>
+                    <span class="meta-value">{{ tarea.fecha_vencimiento|date:"d/m/Y" }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Fecha de creación</span>
+                    <span class="meta-value">{{ tarea.fecha_creacion|date:"d/m/Y" }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="task-description">
+            <h2>Descripción</h2>
+            <div class="description-text">{{ tarea.descripcion }}</div>
+        </div>
+
+        <!-- Files Section -->
+        <div class="files-section">
+            <h2>Adjuntar archivo</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="upload-area">
+                    <div class="upload-icon">📎</div>
+                    <p>Arrastre los archivos aquí o puede hacer click en la opción de abajo.</p>
+                    <div class="file-input-wrapper">
+                        <label for="id_archivo" class="btn-upload">Cargar</label>
+                        {{ archivo_form.archivo }}
+                    </div>
+                    <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                        Formatos permitidos: PDF, Word, Excel, imágenes (máx. 50 MB)
+                    </p>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" name="archivo_submit" class="btn btn-primary">Adjuntar</button>
+                    <button type="reset" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+
+            <!-- Files List -->
+            {% if archivos %}
+                <div class="files-list">
+                    <h2>Archivos adjuntos ({{ archivos.count }})</h2>
+                    {% for archivo in archivos %}
+                    <div class="file-item">
+                        <div class="file-info">
+                            <span class="file-icon">📄</span>
+                            <div class="file-details">
+                                <span class="file-name">{{ archivo.nombre_original }}</span>
+                                <span class="file-meta">
+                                    Subido por {{ archivo.subido_por.username }} el {{ archivo.fecha_subida|date:"d/m/Y H:i" }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <a href="{% url 'descargar_archivo' archivo.id %}" class="btn-download">Descargar</a>
+                            <form method="POST" action="{% url 'eliminar_archivo' archivo.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-delete-file" 
+                                        onclick="return confirm('¿Está seguro de eliminar este archivo?');">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Comments -->
+        <div class="comments-section">
+            <h2>Deja un comentario</h2>
+
+            <form method="POST" class="comment-form">
+                {% csrf_token %}
+                
+                {{ comentario_form.contenido }}
+
+                <div class="format-controls">
+                    <span class="format-label">Formato:</span>
+                    {{ comentario_form.formato }}
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" name="comentario_submit" class="btn btn-primary">Enviar</button>
+                    <button type="reset" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+
+            <!-- Comments List -->
+            <div class="comments-list">
+                <h2>Comentarios</h2>
+                
+                {% if comentarios %}
+                    {% for comentario in comentarios %}
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-author">{{ comentario.usuario.username }}</span>
+                            <span class="comment-date">{{ comentario.fecha_comentario|date:"d/m/Y H:i" }}</span>
+                        </div>
+                        <div class="comment-text {{ comentario.formato }}">{{ comentario.contenido }}</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-comments">No hay comentarios aún. Sé el primero en comentar.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Actualizar texto del botón de archivo cuando se selecciona
+        document.getElementById('id_archivo').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                const label = document.querySelector('.btn-upload');
+                label.textContent = fileName;
+            }
+        });
+    </script>
+</body>
+</html>

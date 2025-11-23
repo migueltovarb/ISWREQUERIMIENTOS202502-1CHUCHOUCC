@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #022859;
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            background-color: #3C75D7;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #3C75D7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        h1 {
+            font-family: Helvetica, sans-serif;
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3C75D7;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2d5ab7;
+        }
+
+        .btn-secondary {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ccc;
+        }
+
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0 0;
+        }
+
+        .errorlist li {
+            color: #f44336;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+<nav class="nav-menu">
+    <a href="{% url 'dashboard' %}" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+    </a>
+    <a href="{% url 'proyectos_list' %}" class="nav-item">
+        <span class="nav-icon">📁</span>
+        <span>Proyectos</span>
+    </a>
+    <a href="{% url 'grupos_list' %}" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span>Grupos</span>
+    </a>
+    <a href="{% url 'tareas_list' %}" class="nav-item">
+        <span class="nav-icon">✓</span>
+        <span>Tareas</span>
+    </a>
+    <a href="{% url 'reportes' %}" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Reportes</span>
+    </a>
+    <a href="{% url 'usuarios_list' %}" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Usuario</span>
+    </a>
+</nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>{{ titulo }}</h1>
+
+        <div class="form-container">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.titulo.id_for_label }}">Título*</label>
+                        {{ form.titulo }}
+                        {{ form.titulo.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.responsable.id_for_label }}">Responsable*</label>
+                        {{ form.responsable }}
+                        {{ form.responsable.errors }}
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.descripcion.id_for_label }}">Descripción*</label>
+                    {{ form.descripcion }}
+                    {{ form.descripcion.errors }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.prioridad.id_for_label }}">Prioridad*</label>
+                        {{ form.prioridad }}
+                        {{ form.prioridad.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.fecha_vencimiento.id_for_label }}">Fecha límite*</label>
+                        {{ form.fecha_vencimiento }}
+                        {{ form.fecha_vencimiento.errors }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.proyecto.id_for_label }}">Proyecto*</label>
+                        {{ form.proyecto }}
+                        {{ form.proyecto.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.estado.id_for_label }}">Estado*</label>
+                        {{ form.estado }}
+                        {{ form.estado.errors }}
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                    <a href="{% url 'tareas_list' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Empleados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #022859;
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            background-color: #3C75D7;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #3C75D7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        h1 {
+            font-family: Helvetica, sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Filters */
+        .filters-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .search-input,
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #879499;
+            color: white;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .filter-select {
+            min-width: 150px;
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-search {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: auto;
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-search:hover {
+            background-color: #2d5ab7;
+        }
+
+        .btn-refresh {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: auto;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-refresh:hover {
+            background-color: #5a6268;
+        }
+
+        /* Users Grid */
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .user-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .user-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #3C75D7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 15px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .user-email {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .user-role {
+            display: inline-block;
+            background-color: #82C0B2;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-stats {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3C75D7;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .btn-salir {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #FF5241;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-salir:hover {
+            background-color: #e04030;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+<nav class="nav-menu">
+    <a href="{% url 'dashboard' %}" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+    </a>
+    <a href="{% url 'proyectos_list' %}" class="nav-item">
+        <span class="nav-icon">📁</span>
+        <span>Proyectos</span>
+    </a>
+    <a href="{% url 'grupos_list' %}" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span>Grupos</span>
+    </a>
+    <a href="{% url 'tareas_list' %}" class="nav-item">
+        <span class="nav-icon">✓</span>
+        <span>Tareas</span>
+    </a>
+    <a href="{% url 'reportes' %}" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Reportes</span>
+    </a>
+    <a href="{% url 'usuarios_list' %}" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Usuario</span>
+    </a>
+</nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>Lista de empleados</h1>
+
+        <a href="{% url 'logout' %}" class="btn-salir">Salir</a>
+
+        <!-- Filters -->
+        <div class="filters-container">
+            <div class="filter-group">
+                <label>Grupo</label>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    placeholder="Search"
+                    id="searchGroup"
+                >
+            </div>
+
+            <div class="filter-group">
+                <label>Rol</label>
+                <select class="filter-select" id="filterRole">
+                    <option value="">Rol del usuario</option>
+                    <option value="empleado">Empleado</option>
+                    <option value="lider">Líder</option>
+                    <option value="administrador">Administrador</option>
+                    <option value="gerencia">Gerencia</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Estado</label>
+                <select class="filter-select" id="filterStatus">
+                    <option value="">Activo/Inactivo</option>
+                    <option value="activo">Activo</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+            </div>
+
+            <button class="btn-search" onclick="applyFilters()">Buscar</button>
+            <a href="{% url 'usuarios_list' %}" class="btn-refresh">Actualizar</a>
+        </div>
+
+        <!-- Users Grid -->
+        {% if usuarios %}
+            <div class="users-grid">
+                {% for usuario in usuarios %}
+                <a href="{% url 'usuario_detail' usuario.id %}" style="text-decoration: none;">
+                    <div class="user-card" data-role="{{ usuario.rol }}">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-name">{{ usuario.get_full_name|default:usuario.username }}</div>
+                        <div class="user-email">{{ usuario.email }}</div>
+                        <span class="user-role">{{ usuario.get_rol_display }}</span>
+                        
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">{{ usuario.porcentaje_tareas_completadas }}%</div>
+                                <div class="stat-label">de tareas completadas</div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">👥</div>
+                <h2>No hay usuarios registrados</h2>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function applyFilters() {
+            const roleFilter = document.getElementById('filterRole').value.toLowerCase();
+            const cards = document.querySelectorAll('.user-card');
+            
+            cards.forEach(card => {
+                const cardRole = card.getAttribute('data-role').toLowerCase();
+                
+                if (roleFilter === '' || cardRole === roleFilter) {
+                    card.parentElement.style.display = '';
+                } else {
+                    card.parentElement.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

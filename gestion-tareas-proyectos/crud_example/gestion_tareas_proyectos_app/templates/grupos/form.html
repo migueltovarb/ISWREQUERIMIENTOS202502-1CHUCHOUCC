@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #022859;
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            background-color: #3C75D7;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item.active {
+            background-color: #3C75D7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        /* Main content */
+        .main-content {
+            margin-left: 200px;
+            padding: 30px;
+        }
+
+        h1 {
+            font-family: Helvetica, sans-serif;
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #3C75D7;
+        }
+
+        /* Members selection */
+        .members-section {
+            margin-top: 20px;
+        }
+
+        .members-label {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .search-members {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background-color: #879499;
+            color: white;
+        }
+
+        .search-members::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .members-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .member-item:last-child {
+            border-bottom: none;
+        }
+
+        .member-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .member-checkbox {
+            margin-right: 10px;
+        }
+
+        .member-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .member-role {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #3C75D7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2d5ab7;
+        }
+
+        .btn-secondary {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ccc;
+        }
+
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0 0;
+        }
+
+        .errorlist li {
+            color: #f44336;
+            font-size: 12px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">Logo</div>
+<nav class="nav-menu">
+    <a href="{% url 'dashboard' %}" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span>Inicio</span>
+    </a>
+    <a href="{% url 'proyectos_list' %}" class="nav-item">
+        <span class="nav-icon">📁</span>
+        <span>Proyectos</span>
+    </a>
+    <a href="{% url 'grupos_list' %}" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span>Grupos</span>
+    </a>
+    <a href="{% url 'tareas_list' %}" class="nav-item">
+        <span class="nav-icon">✓</span>
+        <span>Tareas</span>
+    </a>
+    <a href="{% url 'reportes' %}" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Reportes</span>
+    </a>
+    <a href="{% url 'usuarios_list' %}" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Usuario</span>
+    </a>
+</nav>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>{{ titulo }}</h1>
+
+        <div class="form-container">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.nombre_grupo.id_for_label }}">Nombre del grupo*</label>
+                    {{ form.nombre_grupo }}
+                    {{ form.nombre_grupo.errors }}
+                </div>
+
+                <div class="members-section">
+                    <label class="members-label">Miembros</label>
+                    <input 
+                        type="text" 
+                        class="search-members" 
+                        placeholder="Search"
+                        id="searchMembers"
+                    >
+
+                    <div class="members-list">
+                        {{ form.miembros }}
+                        {{ form.miembros.errors }}
+                    </div>
+                    <span class="help-text">Selecciona los miembros que formarán parte de este grupo (Mantén Ctrl para seleccionar múltiples)</span>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn btn-primary">Asignar</button>
+                    <a href="{% url 'grupos_list' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Búsqueda de miembros
+        document.getElementById('searchMembers').addEventListener('keyup', function(e) {
+            const searchValue = e.target.value.toLowerCase();
+            const select = document.querySelector('select[name="miembros"]');
+            const options = select.querySelectorAll('option');
+            
+            options.forEach(option => {
+                const text = option.textContent.toLowerCase();
+                if (text.includes(searchValue)) {
+                    option.style.display = '';
+                } else {
+                    option.style.display = 'none';
+                }
+            });
+        });
+
+        // Mejorar visualización del select múltiple
+        const select = document.querySelector('select[name="miembros"]');
+        if (select) {
+            select.size = 8; // Mostrar 8 opciones a la vez
+            select.style.width = '100%';
+            select.style.border = 'none';
+        }
+    </script>
+</body>
+</html>
